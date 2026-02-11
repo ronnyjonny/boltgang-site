@@ -1,5 +1,6 @@
 // pages/thank-you.tsx
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 export default function ThankYouPage() {
@@ -17,9 +18,14 @@ export default function ThankYouPage() {
     <main className="min-h-screen bg-white text-black font-[var(--font-main)] flex items-center">
       {showStrike && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90">
-          <span className="bolt-strike text-[260px] md:text-[360px] lg:text-[460px] text-yellow-400">
-            ⚡
-          </span>
+          <div className="relative w-[260px] h-[260px] md:w-[360px] md:h-[360px] lg:w-[460px] lg:h-[460px] bolt-strike">
+            <Image
+              src="/bolt-strike.png"
+              alt="Bolt Gang lightning strike"
+              fill
+              className="object-contain"
+            />
+          </div>
         </div>
       )}
 
